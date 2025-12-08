@@ -92,7 +92,6 @@ make flash
 
 ## References
 
-- [STM32F401RE Reference Manual (RM0368)](https://www.st.com/resource/en/reference_manual/rm0368.pdf)
 - [STM32F401RE Datasheet](https://www.st.com/resource/en/datasheet/stm32f401re.pdf)
 - [Cortex-M4 Technical Reference Manual](https://developer.arm.com/documentation/100166/latest/)
 - [ARMv7-M Architecture Reference Manual](https://developer.arm.com/documentation/ddi0403/latest/)
