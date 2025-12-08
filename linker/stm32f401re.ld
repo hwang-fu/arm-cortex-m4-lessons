@@ -20,7 +20,7 @@ SECTIONS
         KEEP(*(.isr_vector))
         . = ALIGN(4);
         _e_isr_vector = .;
-    } > FLASH
+    } AT > FLASH
 
     .text :
     {
@@ -30,7 +30,7 @@ SECTIONS
         *(.text*)
         . = ALIGN(4);
         _etext = .;
-    } > FLASH
+    } AT > FLASH
 
     .rodata :
     {
@@ -40,7 +40,7 @@ SECTIONS
         *(.rodata*)
         . = ALIGN(4);
         _erodata = .;
-    } > FLASH
+    } AT > FLASH
 
     _sidata = LOADADDR(.data);
     .data :
