@@ -29,5 +29,5 @@ vector_table:
     .global reset_handler
 reset_handler:
     b .
-    .size reset_handler, . - reset_handler
+    .size reset_handler, . - reset_handler      @ optional
     .end
