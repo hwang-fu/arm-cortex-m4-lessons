@@ -17,5 +17,6 @@ build/
 .DS_Store
 Thumbs.db
 
-# PDF files (ignore cases)
-(?i)**/*.pdf
+# PDF files
+**/*.pdf
+**/*.PDF
