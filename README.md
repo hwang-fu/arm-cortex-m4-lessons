@@ -25,7 +25,7 @@ All code is **pure ARM assembly** (ARMv7E-M / Thumb-2). No C runtime, no HAL, no
 
 | Lesson | Branch | Topic | Status |
 |--------|--------|-------|--------|
-| 01 | `lesson/01-minimal-boot` | Vector table, reset handler, infinite loop | TODO |
+| 01 | `lesson/01-minimal-boot` | Vector table, reset handler, infinite loop | DONE |
 | 02 | `lesson/02-blink-led` | GPIO configuration, LED blink (PA5) | TODO |
 | 03 | `lesson/03-systick-delay` | SysTick timer for precise delays | TODO |
 | 04 | `lesson/04-button-input` | Read user button (PC13) | TODO |
