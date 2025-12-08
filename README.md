@@ -77,7 +77,6 @@ arm-cortex-m4-lessons/
 ## How to Follow Along
 ```bash
 # Clone the repository
-git clone https://github.com/YOUR_USERNAME/arm-cortex-m4-lessons.git
 cd arm-cortex-m4-lessons
 
 # Start a lesson (example: lesson 01)
