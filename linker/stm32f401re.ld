@@ -13,7 +13,7 @@ MEMORY
 SECTIONS
 {
     /* Vctor table must be at the start of FLASH */
-    .isr_vector:
+    .isr_vector :
     {
         . = ALIGN(4);
         _s_isr_vector = .;
@@ -22,7 +22,7 @@ SECTIONS
         _e_isr_vector = .;
     } > FLASH
 
-    .text:
+    .text :
     {
         . = ALIGN(4);
         _stext = .;
@@ -32,7 +32,7 @@ SECTIONS
         _etext = .;
     } > FLASH
 
-    .rodata:
+    .rodata :
     {
         . = ALIGN(4);
         _srodata = .;
@@ -43,7 +43,7 @@ SECTIONS
     } > FLASH
 
     _sidata = LOADADDR(.data);
-    .data:
+    .data :
     {
         . = ALIGN(4);
         _sdata = .;
@@ -53,7 +53,7 @@ SECTIONS
         _edata = .;
     } > SRAM AT > FLASH
 
-    .bss:
+    .bss :
     {
         . = ALIGN(4);
         _sbss = .;
