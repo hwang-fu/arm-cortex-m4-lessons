@@ -1,6 +1,9 @@
 # ARM Cortex-M4 Assembly Course - Makefile
 # Target: STM32F401RE (Nucleo-F401RE)
 
+# Lesson selection (default: 01)
+LESSON ?= 01
+
 # Toolchain
 AS      = arm-none-eabi-as
 LD      = arm-none-eabi-ld
@@ -13,14 +16,19 @@ GDB     = arm-none-eabi-gdb
 TARGET  = firmware
 
 # Directories
-SRC_DIR = src
-BUILD_DIR = build
+LESSON_DIR = $(wildcard lessons/lesson-$(LESSON)-*)
+BUILD_DIR = build/lesson-$(LESSON)
 LINKER_DIR = linker
+
+# Validate lesson exists
+ifeq ($(LESSON_DIR),)
+$(error Lesson $(LESSON) not found. Available lessons: $(notdir $(wildcard lessons/lesson-*)))
+endif
 
 # Files
 LINKER_SCRIPT = $(LINKER_DIR)/stm32f401re.ld
-SOURCES = $(wildcard $(SRC_DIR)/*.s)
-OBJECTS = $(patsubst $(SRC_DIR)/%.s,$(BUILD_DIR)/%.o,$(SOURCES))
+SOURCES = $(wildcard $(LESSON_DIR)/*.s)
+OBJECTS = $(patsubst $(LESSON_DIR)/%.s,$(BUILD_DIR)/%.o,$(SOURCES))
 
 # Assembler flags
 ASFLAGS = -mcpu=cortex-m4 -mthumb -g
@@ -33,13 +41,14 @@ OPENOCD_CFG = -f interface/stlink.cfg -f target/stm32f4x.cfg
 
 # Default target
 all: $(BUILD_DIR)/$(TARGET).bin $(BUILD_DIR)/$(TARGET).hex
+	@echo "Built lesson $(LESSON): $(LESSON_DIR)"
 
 # Create build directory
 $(BUILD_DIR):
 	mkdir -p $(BUILD_DIR)
 
 # Assemble source files
-$(BUILD_DIR)/%.o: $(SRC_DIR)/%.s | $(BUILD_DIR)
+$(BUILD_DIR)/%.o: $(LESSON_DIR)/%.s | $(BUILD_DIR)
 	$(AS) $(ASFLAGS) -o $@ $<
 
 # Link object files
@@ -71,13 +80,22 @@ flash-stlink: $(BUILD_DIR)/$(TARGET).bin
 openocd:
 	openocd $(OPENOCD_CFG)
 
-# Start GDB session (run 'make openocd' in another terminal first)
+# Start GDB session
 debug: $(BUILD_DIR)/$(TARGET).elf
 	$(GDB) -ex "target remote :3333" -ex "monitor reset halt" $<
 
-# Clean build artifacts
+# Clean current lesson
 clean:
 	rm -rf $(BUILD_DIR)
 
+# Clean all lessons
+clean-all:
+	rm -rf build
+
+# List available lessons
+list:
+	@echo "Available lessons:"
+	@ls -1 lessons/ | sed 's/lesson-/  /'
+
 # Phony targets
-.PHONY: all clean flash flash-stlink openocd debug disasm
+.PHONY: all clean clean-all flash flash-stlink openocd debug disasm list
